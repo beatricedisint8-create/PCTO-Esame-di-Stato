@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio PCTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{
+  background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+  color:white;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:#60a5fa;
+  filter:blur(150px);
+  opacity:.15;
+  top:-150px;
+  left:-150px;
+  border-radius:50%;
+}
+body::after{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:#9333ea;
+  filter:blur(150px);
+  opacity:.15;
+  bottom:-150px;
+  right:-150px;
+  border-radius:50%;
+}
+header{
+  padding:60px;
+  text-align:center;
+}
+header h1{
+  font-size:55px;
+  background:linear-gradient(to right,#60a5fa,#c084fc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:15px;
+}
+header p{
+  max-width:900px;
+  margin:auto;
+  opacity:.8;
+  line-height:1.8;
+}
+.dashboard{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+  margin-bottom:40px;
+}
+.box{
+  width:220px;
+  padding:25px;
+  background:rgba(255,255,255,.08);
+  border-radius:25px;
+  backdrop-filter:blur(10px);
+  text-align:center;
+  transition:.5s;
+}
+.box:hover{
+  transform:translateY(-10px);
+}
+.box h2{
+  font-size:40px;
+  color:#60a5fa;
+}
+.search{
+  display:flex;
+  justify-content:center;
+  margin-bottom:40px;
+}
+input{
+  width:500px;
+  max-width:90%;
+  padding:18px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+  font-size:16px;
+  background:rgba(255,255,255,.1);
+  color:white;
+}
+input::placeholder{
+  color:#ccc;
+}
+.grid{
+  padding:0 7% 70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:30px;
+}
+.card{
+  background:rgba(255,255,255,.08);
+  padding:25px;
+  border-radius:25px;
+  cursor:pointer;
+  backdrop-filter:blur(15px);
+  transition:.5s;
+  overflow:hidden;
+}
+.card:hover{
+  transform:translateY(-12px) scale(1.02);
+}
+.card h2{
+  color:#60a5fa;
+  margin-bottom:15px;
+  font-size:22px;
+}
+.info{
+  color:#cbd5e1;
+  margin-bottom:15px;
+  font-size:14px;
+  font-weight:bold;
+}
+.content{
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transition:1s;
+  line-height:1.8;
+}
+.card.active .content{
+  opacity:1;
+  max-height:1000px;
+  margin-top:20px;
+}
+ul{
+  margin-left:20px;
+  margin-top:10px;
+}
+footer{
+  padding:40px;
+  text-align:center;
+  opacity:.7;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>IL MIO PORTFOLIO PCTO</h1>
+  <p>
+    Questo portfolio raccoglie tutte le attività svolte durante il mio percorso PCTO, attraverso esperienze formative, progetti interdisciplinari, attività pratiche e percorsi di orientamento che hanno contribuito allo sviluppo di competenze professionali e personali.
+  </p>
+</header>
+
+<div class="dashboard">
+  <div class="box">
+    <h2>156</h2>
+    <p>Ore Totali</p>
+  </div>
+  <div class="box">
+    <h2>12</h2>
+    <p>Attività</p>
+  </div>
+  <div class="box">
+    <h2>6</h2>
+    <p>Competenze</p>
+  </div>
+</div>
+
+<div class="search">
+  <input id="search" placeholder="Cerca attività...">
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>PCTO Sicurezza</h2>
+    <div class="info">8 ore</div>
+    <div class="content">
+      Percorso di formazione specifica sulla sicurezza nei luoghi di lavoro rivolto alle classi ITI. Visione di video formativi, materiali multimediali e approfondimenti relativi ai principali rischi e norme di sicurezza, con particolare attenzione ai dispositivi di protezione individuale, alla segnaletica di sicurezza e alle procedure da seguire in caso di emergenza in un ambiente di tipo tecnico/laboratoriale.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO Attività in Aula</h2>
+    <div class="info">11 ore</div>
+    <div class="content">
+      Attività dedicate all'organizzazione e allo sviluppo del progetto di gruppo relativo alla creazione di un sito web interdisciplinare sulle grandi scoperte geografiche. Pianificazione delle attività, suddivisione dei compiti tra i membri del gruppo, verifica dello stato di avanzamento dei lavori, revisione dei contenuti storico-geografici raccolti e preparazione della presentazione finale, con particolare attenzione alla chiarezza espositiva e all'organizzazione del materiale multimediale.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO Sito Web</h2>
+    <div class="info">20 ore</div>
+    <div class="content">
+      Realizzazione di una pagina web interdisciplinare dedicata alle grandi scoperte geografiche, con progettazione della struttura, organizzazione delle sezioni tematiche (esploratori, rotte commerciali, scoperte principali) e sviluppo dei contenuti testuali e grafici. Il lavoro ha incluso anche una fase di revisione e correzione finale per migliorare la leggibilità e la coerenza visiva delle pagine.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Conoscenza Attitudini e Competenze</h2>
+    <div class="info">25 ore</div>
+    <div class="content">
+      Percorso orientativo finalizzato alla conoscenza delle proprie capacità personali e delle competenze richieste nel mondo del lavoro. Le attività hanno compreso questionari di autovalutazione, riflessioni guidate sulle proprie attitudini, soft skill e hard skill, e un confronto sulle possibili scelte future legate al percorso di studi e all'ingresso nel mondo del lavoro.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO Git</h2>
+    <div class="info">6 ore</div>
+    <div class="content">
+      Introduzione al software Git, gestione repository e controllo delle versioni. Sono stati affrontati i concetti base di commit, branch e merge, con piccole esercitazioni pratiche su un repository di prova per comprendere come tenere traccia delle modifiche a un progetto e collaborare in gruppo su uno stesso codice.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO React JS</h2>
+    <div class="info">10 ore</div>
+    <div class="content">
+      Attività dedicate allo sviluppo di interfacce moderne attraverso React JS. Sono stati introdotti i concetti di componente, props e stato (state), con la realizzazione di alcuni semplici componenti dinamici per comprendere come strutturare un'interfaccia utente in modo modulare e riutilizzabile.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO Sicurezza Online</h2>
+    <div class="info">4 ore</div>
+    <div class="content">
+      Corso online sulla sicurezza e prevenzione dei rischi negli ambienti di lavoro. Il percorso ha trattato in modo generale i principali rischi presenti in un contesto lavorativo, i comportamenti corretti da adottare e l'importanza del rispetto delle norme aziendali in materia di sicurezza.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO Attività in Aula</h2>
+    <div class="info">13 ore</div>
+    <div class="content">
+      <ul>
+        <li>Allestimento mostra Guido Gozzano</li>
+        <li>Finalizzazione progetti</li>
+        <li>Supervisione lavori</li>
+        <li>Incontro TUV Italia</li>
+        <li>Orientamento ICT</li>
+        <li>Intervento Randstad</li>
+        <li>Progetto su Guido Gozzano e "La Signorina Felicita"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO PNRR STEM</h2>
+    <div class="info">12 ore</div>
+    <div class="content">
+      Introduzione al linguaggio Python con esercitazioni pratiche. Le lezioni hanno coperto i concetti base della programmazione (variabili, strutture di controllo, cicli e funzioni), con piccoli esercizi pratici svolti direttamente al computer per consolidare la sintassi e la logica di programmazione.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO Web App</h2>
+    <div class="info">20 ore</div>
+    <div class="content">
+      Realizzazione di una Progressive Web App interdisciplinare, con attenzione sia agli aspetti grafici (interfaccia utente, responsive design) sia a quelli funzionali (navigazione tra le sezioni, organizzazione dei contenuti). Il lavoro ha previsto una fase di progettazione iniziale, una di sviluppo e una di test per verificare il corretto funzionamento su diversi dispositivi.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO Attività Aula FLS</h2>
+    <div class="info">6 ore</div>
+    <div class="content">
+      Rielaborazione del percorso PCTO e preparazione del portfolio e del colloquio finale. Attività di riordino e selezione delle esperienze più significative, organizzazione dei materiali raccolti durante l'anno e preparazione di una presentazione efficace da esporre durante il colloquio.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PCTO Agenzia Orbyta</h2>
+    <div class="info">21 ore</div>
+    <div class="content">
+      Esperienza presso l'ufficio di sistemistica, con osservazione e affiancamento al personale tecnico nelle attività quotidiane. In particolare sono state seguite operazioni di installazione e configurazione di sistemi operativi su nuove postazioni, gestione e aggiornamento del software aziendale, configurazione di base di rete e periferiche, monitoraggio del corretto funzionamento dei dispositivi e supporto nella risoluzione di piccoli problemi tecnici segnalati dagli utenti (assistenza di primo livello). L'esperienza ha permesso di osservare da vicino l'organizzazione del lavoro in un ufficio IT, le procedure di ticketing per la gestione delle richieste di assistenza e l'importanza della documentazione delle attività svolte su ogni postazione.
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Portfolio PCTO • Dashboard Interattiva
+</footer>
+
+<script>
+const cards=document.querySelectorAll(".card");
+cards.forEach(card=>{
+  card.addEventListener("click",()=>{
+    card.classList.toggle("active");
+  });
+});
+
+const search=document.getElementById("search");
+search.addEventListener("keyup",()=>{
+  let value=search.value.toLowerCase();
+  cards.forEach(card=>{
+    let text=card.innerText.toLowerCase();
+    card.style.display= text.includes(value) ?"block" :"none";
+  });
+});
+</script>
+</body>
+</html>
